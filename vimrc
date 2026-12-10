@@ -148,11 +148,13 @@ set autoread
 syntax on
 " Sets the colorscheme for terminal sessions too.
 colorscheme molokai
+hi Normal ctermbg=NONE guibg=NONE
+hi NonText ctermbg=NONE guibg=NONE
 
 " Disable Background Color Erase (BCE) so the terminal background isn't
 " painted with vim's current bg color on exit — prevents green screen over SSH.
 set t_ut=
-autocmd BufEnter * colorscheme molokai
+autocmd BufEnter * colorscheme molokai | hi Normal ctermbg=NONE guibg=NONE | hi NonText ctermbg=NONE guibg=NONE
 
 " Leader = ,
 let mapleader = ","
@@ -249,6 +251,8 @@ function! s:BrightenVim()
   syntax on
   hi clear Normal
   hi clear NonText
+  hi Normal ctermbg=NONE guibg=NONE
+  hi NonText ctermbg=NONE guibg=NONE
   " Make airline statusline active again
   call setwinvar(winnr(), 'airline_active', 1)
   call airline#update_statusline()
@@ -409,7 +413,7 @@ function! s:AckMotion(type) abort
 
     call s:CopyMotionForType(a:type)
 
-    execute "normal! :Ack! --literal " . shellescape(@@) . "\<cr>"
+    execute "Ack! --literal " . shellescape(@@)
 
     let @@ = reg_save
 endfunction
